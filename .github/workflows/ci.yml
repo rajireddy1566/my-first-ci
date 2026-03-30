@@ -3,15 +3,18 @@ name: My First CI
 on: [push]
 
 jobs:
-  say-hello:
+  check-file:
     runs-on: ubuntu-latest
 
     steps:
       - name: Download code
         uses: actions/checkout@v4
 
-      - name: Show message
-        run: echo "Hello, your first CI pipeline is working!"
-
       - name: Show files
         run: ls
+
+      - name: Check hello file exists
+        run: test -f hello.txt
+
+      - name: Read file
+        run: cat hello.txt
